@@ -1,0 +1,36 @@
+{{- if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: portafuse-ingress
+  annotations:
+    alb.ingress.kubernetes.io/scheme: {{ default "internet-facing" .Values.ingress.scheme | quote }}
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /health
+spec:
+  ingressClassName: {{ default "alb" .Values.ingress.className | quote }}
+  rules:
+    - http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ required "api.service.name is required" .Values.api.service.name | quote }}
+                port:
+                  number: {{ required "api.service.port is required" .Values.api.service.port }}
+          - path: /health
+            pathType: Exact
+            backend:
+              service:
+                name: {{ required "api.service.name is required" .Values.api.service.name | quote }}
+                port:
+                  number: {{ required "api.service.port is required" .Values.api.service.port }}
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ required "frontend.service.name is required" .Values.frontend.service.name | quote }}
+                port:
+                  number: {{ required "frontend.service.port is required" .Values.frontend.service.port }}
+{{- end }}

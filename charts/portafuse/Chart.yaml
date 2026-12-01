@@ -1,0 +1,6 @@
+apiVersion: v2
+name: portafuse
+description: Helm chart for Portafuse API, SQS Worker, and Frontend
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

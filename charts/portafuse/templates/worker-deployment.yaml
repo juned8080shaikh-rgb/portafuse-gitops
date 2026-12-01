@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portafuse-worker
+spec:
+  replicas: {{ .Values.worker.replicaCount }}
+  selector:
+    matchLabels:
+      app: portafuse-worker
+  template:
+    metadata:
+      labels:
+        app: portafuse-worker
+    spec:
+      serviceAccountName: portafuse-backend
+      containers:
+        - name: worker
+          image: "{{ .Values.worker.image.repository }}:{{ .Values.worker.image.tag }}"
+          imagePullPolicy: {{ .Values.worker.image.pullPolicy }}
+          command: ["node", "src/worker.js"]
+          env:
+            - name: AWS_REGION
+              value: {{ .Values.aws.region | quote }}
+            - name: SQS_QUEUE_URL
+              value: {{ .Values.aws.sqsQueueUrl | quote }}
+          resources:
+            {{ toYaml .Values.worker.resources | nindent 12 }}
