@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portafuse-api
+spec:
+  replicas: {{ .Values.api.replicaCount }}
+  selector:
+    matchLabels:
+      app: portafuse-api
+  template:
+    metadata:
+      labels:
+        app: portafuse-api
+    spec:
+      serviceAccountName: portafuse-backend
+      containers:
+        - name: api
+          image: "{{ .Values.api.image.repository }}:{{ .Values.api.image.tag }}"
+          imagePullPolicy: {{ .Values.api.image.pullPolicy }}
+          ports:
+            - containerPort: 5000
+          env:
+            - name: PORT
+              value: "5000"
+            - name: AWS_REGION
+              value: {{ .Values.aws.region | quote }}
+            - name: AWS_S3_BUCKET_NAME
+              value: {{ .Values.aws.s3BucketName | quote }}
+            - name: SQS_QUEUE_URL
+              value: {{ .Values.aws.sqsQueueUrl | quote }}
+          envFrom:
+            - secretRef:
+                name: portafuse-runtime-secrets
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            {{ toYaml .Values.api.resources | nindent 12 }}

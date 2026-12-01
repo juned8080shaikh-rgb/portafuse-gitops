@@ -1,0 +1,20 @@
+aws:
+  region: ap-south-1
+  s3BucketName: portafuse-dev-product-images-a459ff77216e5f015afca918a8
+  sqsQueueUrl: https://sqs.ap-south-1.amazonaws.com/876128525966/portafuse-dev-notifications
+  runtimeSecretName: portafuse/dev/app/runtime
+
+api:
+  image:
+    repository: 876128525966.dkr.ecr.ap-south-1.amazonaws.com/portafuse-dev-backend
+    tag: dev-7e014598c489-42502754533-1
+
+worker:
+  image:
+    repository: 876128525966.dkr.ecr.ap-south-1.amazonaws.com/portafuse-dev-backend
+    tag: dev-7e014598c489-42502754533-1
+
+frontend:
+  image:
+    repository: 876128525966.dkr.ecr.ap-south-1.amazonaws.com/portafuse-dev-frontend
+    tag: dev-46c141c53615-42502841802-1 
