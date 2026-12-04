@@ -1,0 +1,19 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: portafuse-api-pdb
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: portafuse-api
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: portafuse-frontend-pdb
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: portafuse-frontend

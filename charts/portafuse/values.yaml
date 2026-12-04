@@ -61,3 +61,7 @@ ingress:
   enabled: true
   className: alb
   scheme: internet-facing
+
+networkPolicy:
+  enabled: false
+  vpcCidr: "10.0.0.0/16"  
