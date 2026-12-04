@@ -18,7 +18,3 @@ frontend:
   image:
     repository: 876128525966.dkr.ecr.ap-south-1.amazonaws.com/portafuse-dev-frontend
     tag: dev-46c141c53615-42502841802-1 
-
-networkPolicy:
-  enabled: true
-  vpcCidr: "10.20.0.0/16"    
