@@ -6,11 +6,11 @@ aws:
 api:
   image:
     repository: 876128525966.dkr.ecr.ap-south-1.amazonaws.com/portafuse-dev-backend
-    tag: dev-7e014598c489-42502754533-1
+    tag: dev-e0c8181a4523-47578419117-2
 worker:
   image:
     repository: 876128525966.dkr.ecr.ap-south-1.amazonaws.com/portafuse-dev-backend
-    tag: dev-7e014598c489-42502754533-1
+    tag: dev-e0c8181a4523-47578419117-2
 frontend:
   image:
     repository: 876128525966.dkr.ecr.ap-south-1.amazonaws.com/portafuse-dev-frontend
