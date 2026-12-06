@@ -14,4 +14,4 @@ worker:
 frontend:
   image:
     repository: 876128525966.dkr.ecr.ap-south-1.amazonaws.com/portafuse-dev-frontend
-    tag: dev-c0fe9ba6785e-47578449767-2
+    tag: dev-9a3b507a7255-47712624287-1
