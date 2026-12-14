@@ -15,3 +15,6 @@ frontend:
   image:
     repository: 876128525966.dkr.ecr.ap-south-1.amazonaws.com/portafuse-dev-frontend
     tag: dev-3915252b8fe9-48658345230-1
+
+ingress:
+  enabled: false
