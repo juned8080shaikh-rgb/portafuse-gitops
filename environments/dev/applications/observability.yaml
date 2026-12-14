@@ -37,6 +37,7 @@ spec:
     repoURL: https://grafana.github.io/helm-charts
     chart: loki-stack
     targetRevision: 2.10.2
+    
     helm:
       values: |
         grafana:
@@ -45,6 +46,7 @@ spec:
           enabled: false
         promtail:
           enabled: true
+          
   destination:
     server: https://kubernetes.default.svc
     namespace: monitoring

@@ -23,7 +23,7 @@ api:
   hpa:
     enabled: true
     minReplicas: 2
-    maxReplicas: 5
+    maxReplicas: 2
     targetCPUUtilizationPercentage: 70
 
 worker:
